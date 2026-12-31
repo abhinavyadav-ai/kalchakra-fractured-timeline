@@ -1,0 +1,20 @@
+name: Docs CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files exist
+        run: |
+          test -f README.md
+          test -f CONTRIBUTING.md
+          test -f CODE_OF_CONDUCT.md
+          test -f SECURITY.md
+          test -f CHANGELOG.md
+          echo "Required docs present."
+      - name: Check README links are not empty
+        run: grep -q "kalchakra-fractured-timeline.caringessay1024.chatgpt.site" README.md
